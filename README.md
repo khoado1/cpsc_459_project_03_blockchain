@@ -28,3 +28,38 @@ javac -cp "blockChainGrader.jar:scroogeCoinGrader.jar:algs4.jar:rsa.jar:../start
 java -cp "blockChainGrader.jar:scroogeCoinGrader.jar:algs4.jar:rsa.jar:../starter code-2:." \
   DropboxTestBlockChain
 ```
+
+
+## Course Information
+
+**Course:** CPSC 459 — Blockchain  
+**Semester:** Fall 2026  
+**Section:** 01 (18381)  
+**Project:** Project 3 — Blockchain  
+
+## Team Members
+
+| Name | Email Address | Responsibility |
+|---|---|---|
+| Khoa Do | khoado@csu.fullerton.edu | Architecture and Integration |
+| Alexander Sanchez | alexandersanchez@csu.fullerton.edu | To be confirmed |
+| Terry Li | yli164@csu.fullerton.edu | To be confirmed |
+| Beth Le | elizabethdle@csu.fullerton.edu | To be confirmed |
+| Elnaz Vakili | elnaz0@csu.fullerton.edu | Testing and Submission |
+
+## Testing and Verification
+
+The project uses the provided blockchain autograder containing 27 tests.
+
+Initial testing was performed on November 25, 2026, using macOS and OpenJDK 21.0.12.
+
+The Java source files compiled successfully with two deprecation warnings. The autograder started but stopped during the first test because the `BlockChain` constructor was incomplete in the tested version.
+
+For detailed results, see [TESTING_REPORT.md](TESTING_REPORT.md).
+
+## Submission Notes
+
+- Only `BlockChain.java` and the required README file should be submitted to Canvas.
+- One designated team member will submit the final project.
+- Final testing will be performed after all implementation changes are merged.
+- Final autograder results are pending.
