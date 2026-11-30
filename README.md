@@ -50,17 +50,33 @@ java -cp "blockChainGrader.jar:scroogeCoinGrader.jar:algs4.jar:rsa.jar:../starte
 
 ## Testing and Verification
 
-The project uses the provided blockchain autograder containing 27 tests.
+**Test Date:** November 29, 2026  
+**Environment:** macOS, OpenJDK 21.0.12  
+**Autograder:** Provided CPSC 459 Blockchain Autograder
 
-Initial testing was performed on November 25, 2026, using macOS and OpenJDK 21.0.12.
+### Final Local Testing Results
 
-The Java source files compiled successfully with two deprecation warnings. The autograder started but stopped during the first test because the `BlockChain` constructor was incomplete in the tested version.
+| Test Category | Passed | Failed |
+|---|---:|---:|
+| processBlock() | 14 | 0 |
+| createBlock() | 7 | 0 |
+| Combination Tests | 6 | 0 |
+| **Total** | **27** | **0** |
 
-For detailed results, see [TESTING_REPORT.md](TESTING_REPORT.md).
+**Result: 27/27 tests passed (100%).**
+
+The completed implementation successfully passed the provided tests covering transaction validation, UTXO handling, double spending, blockchain forks, block creation, and cutoff rules.
+
+These results were obtained from the local implementation branch. Final verification of the merged main branch is pending.
+
+For detailed testing documentation, see [TESTING_REPORT.md](TESTING_REPORT.md).
+
+
 
 ## Submission Notes
 
-- Only `BlockChain.java` and the required README file should be submitted to Canvas.
+- The required Canvas deliverables are `BlockChain.java` and the README.
 - One designated team member will submit the final project.
-- Final testing will be performed after all implementation changes are merged.
-- Final autograder results are pending.
+- The local implementation passed all 27 autograder tests on November 29, 2026.
+- Final verification of the merged `main` branch is pending.
+- No extra credit was requested.
