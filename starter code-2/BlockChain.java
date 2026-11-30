@@ -114,9 +114,9 @@ public class BlockChain {
    // TODO(Member 3): Add transaction to global transaction pool.
    /* Add a transaction in transaction pool
     */
-   public void addTransaction(Transaction tx) {
-      throw new UnsupportedOperationException("TODO: Member 3");
-   }
+ public void addTransaction(Transaction tx) {
+    txPool.addTransaction(tx);
+}
 
    private void pruneOldBlocks() {
       int cutoffHeight = maxHeightNode.height - CUT_OFF_AGE;
@@ -148,12 +148,42 @@ public class BlockChain {
    }
 
    // TODO(Member 3): Validate block transactions and compute UTXO pool.
-   private UTXOPool validateBlockTransactions(Block b, UTXOPool parentPool) {
-      throw new UnsupportedOperationException("TODO: Member 3");
-   }
+   
+private UTXOPool validateBlockTransactions(Block b, UTXOPool parentPool) {
+    // Create a transaction handler using the parent's UTXO pool.
+    TxHandler handler = new TxHandler(parentPool);
+
+    // Get all regular transactions in the new block.
+    ArrayList<Transaction> transactions = b.getTransactions();
+    Transaction[] txArray = transactions.toArray(new Transaction[0]);
+
+    // Process valid transactions and update the UTXO pool.
+    Transaction[] acceptedTxs = handler.handleTxs(txArray);
+
+    // Every transaction must be accepted for the block to be valid.
+    if (acceptedTxs.length != txArray.length) {
+        return null;
+    }
+
+    // Get the updated pool after processing regular transactions.
+    UTXOPool updatedPool = handler.getUTXOPool();
+
+    // Add the coinbase transaction's outputs to the UTXO pool.
+    Transaction coinbase = b.getCoinbase();
+
+    for (int i = 0; i < coinbase.getOutputs().size(); i++) {
+        UTXO utxo = new UTXO(coinbase.getHash(), i);
+        updatedPool.addUTXO(utxo, coinbase.getOutput(i));
+    }
+
+    return updatedPool;
+}
+
 
    // TODO(Member 3): Remove transactions included transactions from global pool.
    private void removeIncludedTransactions(Block b) {
-      throw new UnsupportedOperationException("TODO: Member 3");
-   }
+    for (Transaction tx : b.getTransactions()) {
+        txPool.removeTransaction(tx.getHash());
+    }
+}
 }
