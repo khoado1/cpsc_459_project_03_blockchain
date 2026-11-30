@@ -44,8 +44,8 @@ java -cp "blockChainGrader.jar:scroogeCoinGrader.jar:algs4.jar:rsa.jar:../starte
 | Khoa Do | khoado@csu.fullerton.edu | Architecture, Genesis Block, and Integration |
 | Terry Li | yli164@csu.fullerton.edu | Block Acceptance and Blockchain Pruning (Member 2) |
 | Elnaz Vakili | elnaz0@csu.fullerton.edu | Transaction Validation, UTXO Handling (Member 3), Testing, Documentation, and Submission |
-| Alexander Sanchez | alexandersanchez@csu.fullerton.edu | Contribution pending confirmation |
-| Beth Le | elizabethdle@csu.fullerton.edu | Contribution pending confirmation |
+| Alexander Sanchez | alexandersanchez@csu.fullerton.edu | Architecture |
+
 
 
 ## Testing and Verification
